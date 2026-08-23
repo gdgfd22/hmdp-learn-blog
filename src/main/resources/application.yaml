@@ -65,6 +65,12 @@ hmdp:
     campus:
       default-name: ${CAMPUS_NAME:示例大学}
       default-city: ${CAMPUS_CITY:杭州}
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      model: ${DEEPSEEK_MODEL:deepseek-v4-flash}
+      connect-timeout-ms: ${DEEPSEEK_CONNECT_TIMEOUT_MS:3000}
+      read-timeout-ms: ${DEEPSEEK_READ_TIMEOUT_MS:15000}
     openai:
       api-key: ${OPENAI_API_KEY:}
       base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}

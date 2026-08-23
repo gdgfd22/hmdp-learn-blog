@@ -8,11 +8,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class HybridPreferenceInterpreter implements PreferenceInterpreter {
 
+    private final DeepSeekPreferenceInterpreter deepSeekInterpreter;
     private final OpenAiPreferenceInterpreter openAiInterpreter;
     private final RuleBasedPreferenceInterpreter ruleInterpreter;
 
-    public HybridPreferenceInterpreter(OpenAiPreferenceInterpreter openAiInterpreter,
+    public HybridPreferenceInterpreter(DeepSeekPreferenceInterpreter deepSeekInterpreter,
+                                       OpenAiPreferenceInterpreter openAiInterpreter,
                                        RuleBasedPreferenceInterpreter ruleInterpreter) {
+        this.deepSeekInterpreter = deepSeekInterpreter;
         this.openAiInterpreter = openAiInterpreter;
         this.ruleInterpreter = ruleInterpreter;
     }
@@ -20,6 +23,13 @@ public class HybridPreferenceInterpreter implements PreferenceInterpreter {
     @Override
     public PreferenceInterpretation interpret(String query) {
         if (StrUtil.isBlank(query)) return ruleInterpreter.interpret(query);
+        if (deepSeekInterpreter.isAvailable()) {
+            try {
+                return deepSeekInterpreter.interpret(query);
+            } catch (Exception e) {
+                log.warn("DeepSeek preference parsing failed, trying the next interpreter: {}", e.getMessage());
+            }
+        }
         if (openAiInterpreter.isAvailable()) {
             try {
                 return openAiInterpreter.interpret(query);

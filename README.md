@@ -43,16 +43,20 @@ npm run build
 
 ## AI 配置
 
-AI 能力是可选增强，未配置时仍可使用规则解析和商户排序：
+AI 能力是可选增强，未配置时仍可使用规则解析和商户排序。DeepSeek 用于理解用户需求；OpenAI 是公开网页搜索的可选通道：
 
 ```bash
+DEEPSEEK_API_KEY=your_deepseek_api_key
+DEEPSEEK_MODEL=deepseek-v4-flash
+
+# 只有需要公开网页探店补充时才配置
 OPENAI_API_KEY=your_api_key
 OPENAI_MODEL=gpt-5.6-luna
 CAMPUS_NAME=你的学校
 CAMPUS_CITY=所在城市
 ```
 
-推荐接口：`POST /ai/campus/recommendations`。服务只检索公开可访问网页，不绕过登录、验证码或站点访问限制；返回结果保留来源链接，营业时间与价格仍应以商家最新信息为准。
+推荐接口：`POST /ai/campus/recommendations`。解析优先级为 DeepSeek → OpenAI → 本地规则。服务只检索公开可访问网页，不绕过登录、验证码或站点访问限制；返回结果保留来源链接，营业时间与价格仍应以商家最新信息为准。
 
 ## 页面效果
 
