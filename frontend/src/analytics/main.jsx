@@ -43,7 +43,7 @@ function AnalyticsApp() {
   const maxScore = useMemo(() => Math.max(...(data.shopRank || []).map(x => Number(x.hot_score)),1), [data]);
 
   const load = () => {
-    fetch(`/analytics/dashboard?date=${date}`).then(response => response.ok ? response.json() : Promise.reject()).then(payload => {
+    fetch(`/api/analytics/dashboard?date=${date}`).then(response => response.ok ? response.json() : Promise.reject()).then(payload => {
       const body = payload.data || payload;
       if (body?.overview?.length) { setData(body); setMode('live'); }
     }).catch(() => { setData(demoDashboard); setMode('demo'); });

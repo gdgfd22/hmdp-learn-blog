@@ -61,11 +61,11 @@ function HomeApp() {
   const hotTags = ['省钱情报', '校园散步', '同学聚餐'];
 
   useEffect(() => {
-    fetch('/shop-type/list').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    fetch('/api/shop-type/list').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
       const list = data.data || data;
       if (Array.isArray(list) && list.length) setTypes(list.slice(0, 5).map(item => ({ ...item, icon: `./imgs/${item.icon}` })));
     }).catch(() => {});
-    fetch('/blog/hot?current=1').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    fetch('/api/blog/hot?current=1').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
       const list = data.data || data;
       if (Array.isArray(list) && list.length) setBlogs(list.slice(0, 4).map(item => ({ ...item, img: item.images?.split(',')[0], tag: item.tag || '校园发现' })));
     }).catch(() => {});
@@ -80,13 +80,13 @@ function HomeApp() {
   const toggleLike = (event, blog) => {
     event.stopPropagation();
     setBlogs(items => items.map(item => item.id === blog.id ? { ...item, isLike: !item.isLike, liked: Number(item.liked || 0) + (item.isLike ? -1 : 1) } : item));
-    if (blog.id < 100) fetch(`/blog/like/${blog.id}`, { method: 'PUT' }).catch(() => {});
+    if (blog.id < 100) fetch(`/api/blog/like/${blog.id}`, { method: 'PUT' }).catch(() => {});
   };
   const recommend = async () => {
     if (!aiQuery.trim()) return notify('先告诉 AI 你现在想吃什么、预算多少');
     setLoading(true);
     try {
-      const response = await fetch('/ai/campus/recommendations', {
+      const response = await fetch('/api/ai/campus/recommendations', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Device-Id': 'campus-web-demo' },
         body: JSON.stringify({ query: aiQuery, campusName, city, limit: 6, includeWeb: true })
       });
@@ -104,7 +104,7 @@ function HomeApp() {
   };
   const openRecommendation = shop => {
     if (!shop?.id) return;
-    fetch(`/ai/campus/recommendations/${shop.id}/click`, { method: 'POST', headers: { 'X-Device-Id': 'campus-web-demo' } }).catch(() => {});
+    fetch(`/api/ai/campus/recommendations/${shop.id}/click`, { method: 'POST', headers: { 'X-Device-Id': 'campus-web-demo' } }).catch(() => {});
     if (Number(shop.id) < 1000) location.href = `./shop-detail.html?id=${shop.id}`;
     else notify(`已记录你对“${shop.name}”感兴趣`);
   };

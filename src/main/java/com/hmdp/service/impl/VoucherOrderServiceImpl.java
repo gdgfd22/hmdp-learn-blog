@@ -53,6 +53,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
     private IVoucherService voucherService;
     @Resource
     private RedisIdWorker redisIdWorker;
+    @Lazy
     @Resource
     private RedissonClient redissonClient;
     @Resource
