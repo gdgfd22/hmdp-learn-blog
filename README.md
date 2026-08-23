@@ -7,22 +7,31 @@
 
 > 🤖 **Codex 协作说明**：本仓库采用人机协作方式开发。项目需求、学习目标与验收方向由仓库维护者提出；功能扩展与重构的主要代码由 **OpenAI Codex** 根据需求编写，并由仓库维护者确认与使用。React 前端、实时运营分析看板、页面交互、演示数据回退、构建配置及相关展示文档主要由 Codex 实现。
 
-## ✨ React 前端与实时分析看板
+## ✨ 校园生活平台、AI 推荐与实时分析看板
 
-项目已新增 React + Vite 前端，保留 Spring Boot 业务接口，并为数据服务不可用的场景提供演示数据回退。
+项目已从通用点评学习案例继续演进为“校园搭子”生活服务平台，围绕食堂平替、宿舍夜宵、社团聚餐、自习咖啡和校园周边探店等学生场景组织业务。React + Vite 前端保留 Spring Boot 业务接口，并为数据服务不可用的场景提供演示数据回退。
 
 - **代码分支**：[codex/frontend-analytics-redesign](https://github.com/gdgfd22/hmdp-learn-blog/tree/codex/frontend-analytics-redesign)
 - **查看改动 / 合并代码**：[创建 Pull Request](https://github.com/gdgfd22/hmdp-learn-blog/compare/main...codex/frontend-analytics-redesign)
-- **页面范围**：城市生活发现首页、小时级活跃趋势、商户热度排行、优惠券转化漏斗与数据质量监控
+- **业务范围**：校园生活发现、自然语言找店、匿名偏好画像、可解释商户排序、公开网页探店补充与推荐行为埋点
+- **页面范围**：校园生活首页、AI 推荐工作台、小时级活跃趋势、商户热度排行、优惠券转化漏斗与数据质量监控
 - **学习代码来源**：[guojianwang/redis](https://gitee.com/guojianwang/redis)，本仓库在其基础上进行了学习实践；后续主要扩展与重构代码由 OpenAI Codex 协作编写
 
-### 城市生活发现首页
+### 校园生活发现首页
 
-![城事点评 React 首页](assets/previews/home-page.png)
+![校园搭子 React 首页](assets/previews/home-page.png)
 
-### 实时运营分析看板
+### AI 校园推荐工作台
 
-![城事点评实时运营分析看板](assets/previews/analytics-dashboard.png)
+![AI 校园推荐工作台](assets/previews/ai-campus-recommendation.png)
+
+### 校园实时运营分析看板
+
+![校园实时运营分析看板](assets/previews/analytics-dashboard.png)
+
+### 推荐链路
+
+学生输入“社团聚餐、不吃辣、人均 60、学校 2 公里内”后，系统先将自然语言解析成预算、距离、菜系、忌口和场景，合并 Redis 中的匿名偏好，再从 MySQL 商户库执行硬条件过滤与可解释排序。配置 OpenAI 后，还可以搜索公开可访问的探店网页并返回可点击来源；未配置或接口失败时自动降级为规则解析，不影响本地推荐主链路。
 
 ## 📚 文章目录
 
