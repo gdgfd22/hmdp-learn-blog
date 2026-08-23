@@ -61,3 +61,13 @@ hmdp:
       url: jdbc:mysql://${DORIS_HOST:127.0.0.1}:${DORIS_QUERY_PORT:9030}/${DORIS_DATABASE:hmdp_analytics}?useSSL=false&serverTimezone=Asia/Shanghai
       username: ${DORIS_USERNAME:root}
       password: ${DORIS_PASSWORD:}
+  ai:
+    campus:
+      default-name: ${CAMPUS_NAME:示例大学}
+      default-city: ${CAMPUS_CITY:杭州}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+      model: ${OPENAI_MODEL:gpt-5.6-luna}
+      connect-timeout-ms: ${OPENAI_CONNECT_TIMEOUT_MS:3000}
+      read-timeout-ms: ${OPENAI_READ_TIMEOUT_MS:15000}

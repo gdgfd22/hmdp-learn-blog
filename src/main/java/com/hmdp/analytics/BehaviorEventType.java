@@ -10,6 +10,8 @@ public final class BehaviorEventType {
     public static final String UNFOLLOW = "UNFOLLOW";
     public static final String VOUCHER_EXPOSURE = "VOUCHER_EXPOSURE";
     public static final String SECKILL_REQUEST = "SECKILL_REQUEST";
+    public static final String RECOMMENDATION_EXPOSURE = "RECOMMENDATION_EXPOSURE";
+    public static final String RECOMMENDATION_CLICK = "RECOMMENDATION_CLICK";
 
     private BehaviorEventType() {
     }

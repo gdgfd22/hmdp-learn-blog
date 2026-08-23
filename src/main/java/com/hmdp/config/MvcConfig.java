@@ -30,7 +30,8 @@ public class MvcConfig implements WebMvcConfigurer {
                         "/user/code",
                         "/user/login",
                         "/user/refresh",
-                        "/user/logout"
+                        "/user/logout",
+                        "/ai/campus/**"
                 )
                 .order(2);
     }
