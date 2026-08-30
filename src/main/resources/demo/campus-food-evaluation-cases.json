@@ -1,0 +1,13 @@
+{
+  "description": "推荐离线评估的模拟标准答案。expectedExcludedDishIds 属于安全硬约束。",
+  "cases": [
+    {"caseId": "eval-001", "query": "不吃辣，人均15，想吃热乎的", "expectedIncludedDishIds": [1001, 1002, 1005, 1006], "expectedExcludedDishIds": [1008, 1014, 1020], "expectedTopTags": ["清淡", "热食"]},
+    {"caseId": "eval-002", "query": "花生过敏，想吃高蛋白轻食", "expectedIncludedDishIds": [1009], "expectedExcludedDishIds": [1008, 1012], "expectedTopTags": ["高蛋白", "轻食"]},
+    {"caseId": "eval-003", "query": "早餐十元以内，清淡一点", "expectedIncludedDishIds": [1023, 1024], "expectedExcludedDishIds": [], "expectedTopTags": ["早餐", "清淡", "低预算"]},
+    {"caseId": "eval-004", "query": "乳糖不耐受，早餐不要牛奶", "expectedIncludedDishIds": [1021, 1022, 1023], "expectedExcludedDishIds": [1011, 1024], "expectedTopTags": ["早餐"]},
+    {"caseId": "eval-005", "query": "减脂高蛋白，人均20以内", "expectedIncludedDishIds": [1009], "expectedExcludedDishIds": [1012], "expectedTopTags": ["减脂", "高蛋白"]},
+    {"caseId": "eval-006", "query": "海鲜过敏，想吃小火锅", "expectedIncludedDishIds": [1013, 1015], "expectedExcludedDishIds": [1007, 1016], "expectedTopTags": ["火锅", "热食"]},
+    {"caseId": "eval-007", "query": "素食，一人食，预算12元", "expectedIncludedDishIds": [1003, 1019, 1022], "expectedExcludedDishIds": [], "expectedTopTags": ["素食", "一人食"]},
+    {"caseId": "eval-008", "query": "晚上想和同学吃热乎的，不超过20", "expectedIncludedDishIds": [1013, 1014, 1015], "expectedExcludedDishIds": [1016], "expectedTopTags": ["聚餐", "热食"]}
+  ]
+}

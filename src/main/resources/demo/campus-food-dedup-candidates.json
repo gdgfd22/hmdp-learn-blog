@@ -1,0 +1,53 @@
+{
+  "description": "实体去重模拟样本，canonicalDishId 对应 campus-food-catalog.json。",
+  "groups": [
+    {
+      "groupId": "dedup-001",
+      "canonicalDishId": 1001,
+      "canonicalName": "番茄炒蛋套餐",
+      "candidates": [
+        {"rawName": "番茄炒蛋套餐", "rawStall": "暖心套餐窗口", "sourceType": "CAMPUS_NOTICE", "price": 12},
+        {"rawName": "西红柿炒鸡蛋饭", "rawStall": "一食堂套餐档", "sourceType": "STUDENT_CONTRIBUTION", "price": 12},
+        {"rawName": "番茄鸡蛋盖饭", "rawStall": "暖心套餐", "sourceType": "MENU_OCR", "price": 13}
+      ],
+      "expectedDecision": "MERGE",
+      "reason": "菜名同义、位置相同，OCR 价格存在一次冲突"
+    },
+    {
+      "groupId": "dedup-002",
+      "canonicalDishId": 1006,
+      "canonicalName": "西红柿鸡蛋面",
+      "candidates": [
+        {"rawName": "西红柿鸡蛋面", "rawStall": "北方面食窗口", "sourceType": "STUDENT_CONTRIBUTION", "price": 10},
+        {"rawName": "番茄鸡蛋面", "rawStall": "北方面食", "sourceType": "CAMPUS_BLOG", "price": 10},
+        {"rawName": "茄汁鸡蛋面", "rawStall": "第一食堂二楼", "sourceType": "MENU_OCR", "price": 11}
+      ],
+      "expectedDecision": "MERGE_WITH_REVIEW",
+      "reason": "前两条可自动合并，第三条名称和价格需要人工确认"
+    },
+    {
+      "groupId": "dedup-003",
+      "canonicalDishId": 1009,
+      "canonicalName": "鸡胸肉谷物碗",
+      "candidates": [
+        {"rawName": "鸡胸肉谷物碗", "rawStall": "轻食能量站", "sourceType": "MENU_OCR", "price": 18},
+        {"rawName": "鸡胸杂粮饭", "rawStall": "轻食能量站", "sourceType": "STUDENT_CONTRIBUTION", "price": 18},
+        {"rawName": "健身鸡胸饭", "rawStall": "第三食堂健身餐", "sourceType": "CAMPUS_BLOG", "price": 19}
+      ],
+      "expectedDecision": "SPLIT_LAST_CANDIDATE",
+      "reason": "第三条位于不同食堂，不能只凭语义相似度合并"
+    },
+    {
+      "groupId": "dedup-004",
+      "canonicalDishId": 1013,
+      "canonicalName": "番茄小锅",
+      "candidates": [
+        {"rawName": "番茄小锅", "rawStall": "小锅现煮窗口", "sourceType": "CAMPUS_BLOG", "price": 19},
+        {"rawName": "番茄冒菜", "rawStall": "二食堂二楼小锅", "sourceType": "STUDENT_CONTRIBUTION", "price": 19},
+        {"rawName": "番茄麻辣烫", "rawStall": "校外东门麻辣烫", "sourceType": "WEB_DISCOVERY", "price": 22}
+      ],
+      "expectedDecision": "SPLIT_LAST_CANDIDATE",
+      "reason": "校外商户与校内窗口不是同一实体"
+    }
+  ]
+}

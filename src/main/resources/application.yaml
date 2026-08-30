@@ -65,6 +65,11 @@ hmdp:
     campus:
       default-name: ${CAMPUS_NAME:示例大学}
       default-city: ${CAMPUS_CITY:杭州}
+      neo4j:
+        enabled: ${NEO4J_ENABLED:true}
+        uri: ${NEO4J_URI:bolt://127.0.0.1:7687}
+        username: ${NEO4J_USERNAME:neo4j}
+        password: ${NEO4J_PASSWORD:campus-food-demo}
     deepseek:
       api-key: ${DEEPSEEK_API_KEY:}
       base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}

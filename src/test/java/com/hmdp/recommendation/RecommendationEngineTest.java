@@ -35,7 +35,7 @@ class RecommendationEngineTest {
     @Test
     void shouldExcludeShopFarBeyondBudget() {
         Shop affordable = shop(1L, "学生食堂", 25L, 42, 800);
-        Shop luxury = shop(2L, "高端料理", 220L, 49, 5000);
+        Shop luxury = shop(2L, "高端料理", 61L, 49, 5000);
         FoodPreference preference = new FoodPreference().setMaxPrice(60L);
 
         List<ShopRecommendation> results = engine.rank(Arrays.asList(luxury, affordable), preference, null, null, 5);

@@ -18,11 +18,24 @@
 
 1. 学生用自然语言描述需求，例如“社团聚餐、不吃辣、人均 60、学校 2 公里内”；
 2. 系统提取预算、距离、菜系、忌口和使用场景，并与 Redis 中的匿名偏好画像合并；
-3. MySQL 商户库先执行硬条件过滤，再按评分、销量、距离和偏好匹配度排序；
-4. 配置 OpenAI 后，可检索公开可访问的探店网页，将摘要和可点击来源作为补充信息；
-5. 推荐曝光进入现有行为事件链路，后续可用于推荐效果与校园运营分析。
+3. 校内食堂窗口按菜品价格、忌口和场景排序，校外商户按评分、销量、距离和偏好匹配度排序；
+4. 学生可以补充食堂窗口与菜品，投稿审核通过前不会参与推荐；
+5. 配置 OpenAI 后，可检索公开可访问的探店网页，将摘要和可点击来源作为补充信息；
+6. 推荐曝光进入现有行为事件链路，后续可用于推荐效果与校园运营分析。
 
 详见 [AI 推荐设计说明](docs/campus-ai-recommendation.md)。
+
+## 后端运行环境
+
+- Java 17 或更高版本；
+- Spring Boot 2.7.18；
+- LangGraph4j 1.8.20；
+- MySQL、Redis；Neo4j 由 `docker-compose.neo4j.yml` 提供，无法连接时推荐服务自动使用内存图。
+
+```bash
+docker compose -f docker-compose.neo4j.yml up -d
+mvn spring-boot:run
+```
 
 ## React 前端
 
@@ -56,7 +69,7 @@ CAMPUS_NAME=你的学校
 CAMPUS_CITY=所在城市
 ```
 
-推荐接口：`POST /ai/campus/recommendations`。解析优先级为 DeepSeek → OpenAI → 本地规则。服务只检索公开可访问网页，不绕过登录、验证码或站点访问限制；返回结果保留来源链接，营业时间与价格仍应以商家最新信息为准。
+推荐接口：`POST /ai/campus/recommendations`。食堂目录接口：`GET /ai/campus/canteens`。窗口投稿接口：`POST /ai/campus/contributions`。当前食堂数据明确标记为模拟数据，投稿暂存在内存待审核；解析优先级为 DeepSeek → OpenAI → 本地规则。服务只检索公开可访问网页，不绕过登录、验证码或站点访问限制；营业时间与价格仍应以现场最新信息为准。
 
 ## 页面效果
 

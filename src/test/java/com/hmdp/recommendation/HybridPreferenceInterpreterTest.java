@@ -22,7 +22,7 @@ class HybridPreferenceInterpreterTest {
         PreferenceInterpretation actual = new HybridPreferenceInterpreter(deepSeek, openAi, rules)
                 .interpret("帮我找聚餐店");
 
-        assertEquals("DEEPSEEK_JSON_OUTPUT", actual.getSource());
+        assertEquals("DEEPSEEK_JSON_OUTPUT+RULE_GUARDRAIL", actual.getSource());
         assertEquals("社团聚餐", actual.getPreference().getScene());
     }
 

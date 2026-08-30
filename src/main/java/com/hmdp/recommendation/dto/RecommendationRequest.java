@@ -14,6 +14,7 @@ public class RecommendationRequest {
     private Double longitude;
     private Double latitude;
     private Integer limit = 6;
+    private Boolean includeCampus = Boolean.TRUE;
     private Boolean includeWeb = Boolean.TRUE;
     @Valid
     private FoodPreference preference;

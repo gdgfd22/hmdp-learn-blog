@@ -1,0 +1,128 @@
+{
+  "datasetVersion": "2026.08-demo-v1",
+  "generatedAt": "2026-08-30",
+  "description": "校园食堂窗口与菜品模拟数据。所有记录仅用于开发、知识图谱和推荐评估。",
+  "stalls": [
+    {
+      "id": 101,
+      "campusName": "示例大学",
+      "canteenName": "第一食堂",
+      "floor": "一楼",
+      "name": "暖心套餐窗口",
+      "businessHours": "10:30-13:30, 16:30-19:30",
+      "tags": ["家常菜", "清淡", "出餐快", "一人食"],
+      "sourceType": "CAMPUS_NOTICE",
+      "sourceTitle": "校园后勤菜单公告（模拟）",
+      "sourceUrl": "https://example.edu/canteen/menu/101",
+      "confidence": 0.94,
+      "lastVerifiedAt": "2026-08-28",
+      "simulated": true,
+      "dishes": [
+        {"id": 1001, "name": "番茄炒蛋套餐", "aliases": ["西红柿炒鸡蛋套餐"], "price": 12, "tags": ["家常菜", "清淡", "热食"], "ingredients": ["番茄", "鸡蛋", "米饭"], "allergens": ["鸡蛋"], "caloriesKcal": 520, "proteinGrams": 18.0, "updatedAt": "2026-08-28", "available": true},
+        {"id": 1002, "name": "香菇滑鸡饭", "aliases": ["香菇鸡肉饭"], "price": 15, "tags": ["米饭", "热食", "高蛋白"], "ingredients": ["鸡肉", "香菇", "米饭"], "allergens": [], "caloriesKcal": 610, "proteinGrams": 31.0, "updatedAt": "2026-08-28", "available": true},
+        {"id": 1003, "name": "时蔬豆腐套餐", "aliases": ["素什锦豆腐饭"], "price": 11, "tags": ["素食", "减脂", "清淡"], "ingredients": ["豆腐", "西兰花", "胡萝卜", "米饭"], "allergens": ["大豆"], "caloriesKcal": 430, "proteinGrams": 17.0, "updatedAt": "2026-08-28", "available": true},
+        {"id": 1004, "name": "红烧牛肉套餐", "aliases": [], "price": 18, "tags": ["家常菜", "热食", "高蛋白"], "ingredients": ["牛肉", "土豆", "米饭"], "allergens": [], "caloriesKcal": 680, "proteinGrams": 34.0, "updatedAt": "2026-08-28", "available": false}
+      ]
+    },
+    {
+      "id": 102,
+      "campusName": "示例大学",
+      "canteenName": "第一食堂",
+      "floor": "二楼",
+      "name": "北方面食窗口",
+      "businessHours": "07:00-09:00, 10:30-20:00",
+      "tags": ["面食", "热食", "一人食", "出餐快"],
+      "sourceType": "STUDENT_CONTRIBUTION",
+      "sourceTitle": "学生菜单投稿（模拟）",
+      "confidence": 0.86,
+      "lastVerifiedAt": "2026-08-25",
+      "simulated": true,
+      "dishes": [
+        {"id": 1005, "name": "牛肉拉面", "aliases": ["兰州牛肉面"], "price": 13, "tags": ["面食", "热食", "高蛋白"], "ingredients": ["牛肉", "小麦面条", "香菜"], "allergens": ["麸质"], "caloriesKcal": 560, "proteinGrams": 27.0, "updatedAt": "2026-08-25", "available": true},
+        {"id": 1006, "name": "西红柿鸡蛋面", "aliases": ["番茄鸡蛋面"], "price": 10, "tags": ["面食", "清淡", "热食"], "ingredients": ["番茄", "鸡蛋", "小麦面条"], "allergens": ["鸡蛋", "麸质"], "caloriesKcal": 490, "proteinGrams": 19.0, "updatedAt": "2026-08-25", "available": true},
+        {"id": 1007, "name": "三鲜水饺", "aliases": ["三鲜饺子"], "price": 14, "tags": ["面食", "不辣", "一人食"], "ingredients": ["猪肉", "虾仁", "韭菜", "小麦面皮"], "allergens": ["甲壳类", "麸质"], "caloriesKcal": 530, "proteinGrams": 24.0, "updatedAt": "2026-08-25", "available": true},
+        {"id": 1008, "name": "酸辣粉", "aliases": [], "price": 11, "tags": ["粉面", "香辣", "酸辣"], "ingredients": ["红薯粉", "辣椒", "花生", "醋"], "allergens": ["花生"], "caloriesKcal": 470, "proteinGrams": 9.0, "updatedAt": "2026-08-25", "available": true}
+      ]
+    },
+    {
+      "id": 103,
+      "campusName": "示例大学",
+      "canteenName": "第二食堂",
+      "floor": "一楼",
+      "name": "轻食能量站",
+      "businessHours": "10:30-19:00",
+      "tags": ["轻食", "减脂", "素食可选", "清淡"],
+      "sourceType": "MENU_OCR",
+      "sourceTitle": "窗口价目表 OCR（模拟）",
+      "confidence": 0.81,
+      "lastVerifiedAt": "2026-08-27",
+      "simulated": true,
+      "dishes": [
+        {"id": 1009, "name": "鸡胸肉谷物碗", "aliases": ["鸡胸杂粮饭"], "price": 18, "tags": ["轻食", "减脂", "高蛋白", "低脂"], "ingredients": ["鸡胸肉", "糙米", "玉米", "西兰花"], "allergens": [], "caloriesKcal": 460, "proteinGrams": 38.0, "updatedAt": "2026-08-27", "available": true},
+        {"id": 1010, "name": "菌菇豆腐谷物碗", "aliases": ["菌菇豆腐轻食碗"], "price": 16, "tags": ["轻食", "素食", "清淡", "减脂"], "ingredients": ["豆腐", "菌菇", "糙米", "生菜"], "allergens": ["大豆"], "caloriesKcal": 410, "proteinGrams": 20.0, "updatedAt": "2026-08-27", "available": true},
+        {"id": 1011, "name": "无糖酸奶水果杯", "aliases": ["酸奶水果捞"], "price": 9, "tags": ["甜品", "低糖", "早餐"], "ingredients": ["酸奶", "香蕉", "蓝莓"], "allergens": ["乳制品"], "caloriesKcal": 210, "proteinGrams": 8.0, "updatedAt": "2026-08-27", "available": true},
+        {"id": 1012, "name": "花生酱鸡肉沙拉", "aliases": [], "price": 19, "tags": ["轻食", "高蛋白"], "ingredients": ["鸡胸肉", "生菜", "花生酱"], "allergens": ["花生"], "caloriesKcal": 440, "proteinGrams": 35.0, "updatedAt": "2026-08-27", "available": true}
+      ]
+    },
+    {
+      "id": 104,
+      "campusName": "示例大学",
+      "canteenName": "第二食堂",
+      "floor": "二楼",
+      "name": "小锅现煮窗口",
+      "businessHours": "10:30-13:30, 16:30-21:00",
+      "tags": ["小火锅", "热食", "聚餐", "夜宵"],
+      "sourceType": "CAMPUS_BLOG",
+      "sourceTitle": "校园博客探店（模拟）",
+      "confidence": 0.76,
+      "lastVerifiedAt": "2026-08-20",
+      "simulated": true,
+      "dishes": [
+        {"id": 1013, "name": "番茄小锅", "aliases": ["番茄冒菜"], "price": 19, "tags": ["火锅", "不辣", "热食"], "ingredients": ["番茄", "牛肉丸", "豆腐", "时蔬"], "allergens": ["大豆"], "caloriesKcal": 590, "proteinGrams": 28.0, "updatedAt": "2026-08-20", "available": true},
+        {"id": 1014, "name": "麻辣小锅", "aliases": ["麻辣冒菜"], "price": 20, "tags": ["火锅", "香辣", "热食"], "ingredients": ["辣椒", "花椒", "牛肉丸", "豆制品"], "allergens": ["大豆"], "caloriesKcal": 640, "proteinGrams": 27.0, "updatedAt": "2026-08-20", "available": true},
+        {"id": 1015, "name": "菌汤小锅", "aliases": ["菌菇小火锅"], "price": 19, "tags": ["火锅", "清淡", "热食"], "ingredients": ["菌菇", "鸡肉", "豆腐", "时蔬"], "allergens": ["大豆"], "caloriesKcal": 550, "proteinGrams": 30.0, "updatedAt": "2026-08-20", "available": true},
+        {"id": 1016, "name": "海鲜小锅", "aliases": [], "price": 24, "tags": ["火锅", "海鲜", "热食"], "ingredients": ["虾", "鱿鱼", "蛤蜊", "时蔬"], "allergens": ["甲壳类", "软体动物"], "caloriesKcal": 570, "proteinGrams": 36.0, "updatedAt": "2026-08-20", "available": true}
+      ]
+    },
+    {
+      "id": 105,
+      "campusName": "示例大学",
+      "canteenName": "第三食堂",
+      "floor": "一楼",
+      "name": "风味盖饭窗口",
+      "businessHours": "10:30-13:30, 16:30-20:30",
+      "tags": ["盖饭", "出餐快", "一人食", "学生套餐"],
+      "sourceType": "MERCHANT_SUBMISSION",
+      "sourceTitle": "窗口经营者提交（模拟）",
+      "confidence": 0.88,
+      "lastVerifiedAt": "2026-08-29",
+      "simulated": true,
+      "dishes": [
+        {"id": 1017, "name": "黑椒牛柳饭", "aliases": ["黑椒牛肉盖饭"], "price": 17, "tags": ["盖饭", "高蛋白", "微辣"], "ingredients": ["牛肉", "洋葱", "黑胡椒", "米饭"], "allergens": [], "caloriesKcal": 690, "proteinGrams": 35.0, "updatedAt": "2026-08-29", "available": true},
+        {"id": 1018, "name": "照烧鸡腿饭", "aliases": ["照烧鸡排饭"], "price": 16, "tags": ["盖饭", "甜口", "高蛋白"], "ingredients": ["鸡腿肉", "酱油", "米饭", "时蔬"], "allergens": ["大豆", "麸质"], "caloriesKcal": 720, "proteinGrams": 33.0, "updatedAt": "2026-08-29", "available": true},
+        {"id": 1019, "name": "咖喱土豆饭", "aliases": ["素咖喱饭"], "price": 12, "tags": ["盖饭", "素食", "不辣"], "ingredients": ["土豆", "胡萝卜", "咖喱", "米饭"], "allergens": [], "caloriesKcal": 580, "proteinGrams": 10.0, "updatedAt": "2026-08-29", "available": true},
+        {"id": 1020, "name": "鱼香肉丝饭", "aliases": [], "price": 14, "tags": ["盖饭", "香辣", "家常菜"], "ingredients": ["猪肉", "木耳", "辣椒", "米饭"], "allergens": [], "caloriesKcal": 650, "proteinGrams": 26.0, "updatedAt": "2026-08-29", "available": true}
+      ]
+    },
+    {
+      "id": 106,
+      "campusName": "示例大学",
+      "canteenName": "第三食堂",
+      "floor": "一楼",
+      "name": "晨光早餐铺",
+      "businessHours": "06:30-10:00",
+      "tags": ["早餐", "出餐快", "面点", "低预算"],
+      "sourceType": "MULTI_SOURCE_VERIFIED",
+      "sourceTitle": "后勤公告与三名学生共同确认（模拟）",
+      "confidence": 0.96,
+      "lastVerifiedAt": "2026-08-30",
+      "simulated": true,
+      "dishes": [
+        {"id": 1021, "name": "鲜肉小笼包", "aliases": ["鲜肉小笼"], "price": 8, "tags": ["早餐", "面点", "热食"], "ingredients": ["猪肉", "小麦面粉"], "allergens": ["麸质"], "caloriesKcal": 390, "proteinGrams": 17.0, "updatedAt": "2026-08-30", "available": true},
+        {"id": 1022, "name": "豆浆油条套餐", "aliases": ["豆浆配油条"], "price": 6, "tags": ["早餐", "低预算", "素食"], "ingredients": ["黄豆", "小麦面粉"], "allergens": ["大豆", "麸质"], "caloriesKcal": 450, "proteinGrams": 14.0, "updatedAt": "2026-08-30", "available": true},
+        {"id": 1023, "name": "茶叶蛋杂粮粥", "aliases": ["杂粮粥早餐"], "price": 7, "tags": ["早餐", "清淡", "低预算"], "ingredients": ["鸡蛋", "小米", "燕麦", "红豆"], "allergens": ["鸡蛋"], "caloriesKcal": 330, "proteinGrams": 15.0, "updatedAt": "2026-08-30", "available": true},
+        {"id": 1024, "name": "牛奶燕麦杯", "aliases": [], "price": 9, "tags": ["早餐", "清淡", "低糖"], "ingredients": ["牛奶", "燕麦", "香蕉"], "allergens": ["乳制品", "麸质"], "caloriesKcal": 310, "proteinGrams": 13.0, "updatedAt": "2026-08-30", "available": true}
+      ]
+    }
+  ]
+}

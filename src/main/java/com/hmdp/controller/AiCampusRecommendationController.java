@@ -4,6 +4,8 @@ import cn.hutool.core.util.StrUtil;
 import com.hmdp.dto.Result;
 import com.hmdp.dto.UserDTO;
 import com.hmdp.recommendation.FoodRecommendationService;
+import com.hmdp.recommendation.campus.CampusFoodService;
+import com.hmdp.recommendation.campus.dto.CampusContributionRequest;
 import com.hmdp.recommendation.dto.FoodPreference;
 import com.hmdp.recommendation.dto.RecommendationRequest;
 import com.hmdp.utils.UserHolder;
@@ -18,9 +20,12 @@ import javax.validation.Valid;
 public class AiCampusRecommendationController {
 
     private final FoodRecommendationService recommendationService;
+    private final CampusFoodService campusFoodService;
 
-    public AiCampusRecommendationController(FoodRecommendationService recommendationService) {
+    public AiCampusRecommendationController(FoodRecommendationService recommendationService,
+                                            CampusFoodService campusFoodService) {
         this.recommendationService = recommendationService;
+        this.campusFoodService = campusFoodService;
     }
 
     @PostMapping("/recommendations")
@@ -45,6 +50,17 @@ public class AiCampusRecommendationController {
                               @RequestHeader(value = "X-Device-Id", required = false) String deviceId) {
         recommendationService.recordClick(shopId, deviceId);
         return Result.ok();
+    }
+
+    @GetMapping("/canteens")
+    public Result canteens(@RequestParam(value = "campusName", required = false) String campusName) {
+        return Result.ok(campusFoodService.listStalls(campusName));
+    }
+
+    @PostMapping("/contributions")
+    public Result contribute(@Valid @RequestBody CampusContributionRequest request,
+                             @RequestHeader(value = "X-Device-Id", required = false) String deviceId) {
+        return Result.ok(campusFoodService.contribute(request, identity(deviceId)));
     }
 
     private String identity(String deviceId) {

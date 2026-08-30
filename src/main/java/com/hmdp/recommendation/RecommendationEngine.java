@@ -37,11 +37,8 @@ public class RecommendationEngine {
         List<String> matched = new ArrayList<>();
 
         if (preference.getMaxPrice() != null && shop.getAvgPrice() != null) {
-            double ratio = shop.getAvgPrice().doubleValue() / preference.getMaxPrice();
-            if (ratio <= 1) score += 20;
-            else if (ratio <= 1.25) score += 12;
-            else if (ratio <= 1.5) score += 5;
-            else if (ratio > 1.8) return null;
+            if (shop.getAvgPrice() > preference.getMaxPrice()) return null;
+            score += 20;
         } else {
             score += 8;
         }

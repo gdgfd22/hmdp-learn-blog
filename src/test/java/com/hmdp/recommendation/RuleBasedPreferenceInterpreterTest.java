@@ -33,4 +33,12 @@ class RuleBasedPreferenceInterpreterTest {
         assertEquals("聚餐", preference.getScene());
         assertTrue(preference.getCuisines().contains("火锅"));
     }
+
+    @Test
+    void shouldNormalizeLactoseIntoleranceAsDairyAvoidance() {
+        FoodPreference preference = interpreter.interpret("乳糖不耐受，想吃清淡早餐").getPreference();
+
+        assertTrue(preference.getAvoidIngredients().contains("乳制品"));
+        assertEquals("早餐", preference.getScene());
+    }
 }

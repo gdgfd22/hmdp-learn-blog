@@ -8,7 +8,7 @@ import java.util.List;
 
 @Data
 @Accessors(chain = true)
-public class FoodPreference {
+public class FoodPreference implements java.io.Serializable {
     private List<String> cuisines = new ArrayList<>();
     private List<String> tastes = new ArrayList<>();
     private List<String> avoidIngredients = new ArrayList<>();

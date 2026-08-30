@@ -7,6 +7,8 @@ import com.hmdp.analytics.BehaviorEventPublisher;
 import com.hmdp.analytics.BehaviorEventType;
 import com.hmdp.entity.Shop;
 import com.hmdp.mapper.ShopMapper;
+import com.hmdp.recommendation.campus.CampusFoodService;
+import com.hmdp.recommendation.campus.dto.CampusWorkflowResult;
 import com.hmdp.recommendation.dto.FoodPreference;
 import com.hmdp.recommendation.dto.RecommendationRequest;
 import com.hmdp.recommendation.dto.RecommendationResponse;
@@ -23,6 +25,7 @@ public class FoodRecommendationService {
     private final HybridPreferenceInterpreter preferenceInterpreter;
     private final UserPreferenceRepository preferenceRepository;
     private final CampusWebDiscoveryService webDiscoveryService;
+    private final CampusFoodService campusFoodService;
     private final BehaviorEventPublisher eventPublisher;
     private final RecommendationEngine engine = new RecommendationEngine();
 
@@ -33,11 +36,13 @@ public class FoodRecommendationService {
                                      HybridPreferenceInterpreter preferenceInterpreter,
                                      UserPreferenceRepository preferenceRepository,
                                      CampusWebDiscoveryService webDiscoveryService,
+                                     CampusFoodService campusFoodService,
                                      BehaviorEventPublisher eventPublisher) {
         this.shopMapper = shopMapper;
         this.preferenceInterpreter = preferenceInterpreter;
         this.preferenceRepository = preferenceRepository;
         this.webDiscoveryService = webDiscoveryService;
+        this.campusFoodService = campusFoodService;
         this.eventPublisher = eventPublisher;
     }
 
@@ -66,9 +71,20 @@ public class FoodRecommendationService {
                 .setCampusName(campusName)
                 .setPreferenceSource(interpretation.getSource())
                 .setProfileApplied(stored != null)
-                .setStrategy("校内商户硬条件过滤 → 画像与场景加权排序 → AI意图解析与公开网页探店补充")
+                .setStrategy("食堂窗口菜品筛选 + 校外商户硬条件过滤 → 画像与场景加权排序 → 公开网页探店补充")
                 .setInterpretedPreference(preference)
                 .setRecommendations(recommendations);
+        if (!Boolean.FALSE.equals(request.getIncludeCampus())) {
+            CampusWorkflowResult workflow = campusFoodService.recommendWithTrace(
+                    campusName, request.getQuery(), preference, limit);
+            response.setCampusRecommendations(workflow.getRecommendations())
+                    .setCampusDataMode("SIMULATED")
+                    .setCampusWorkflowMode(workflow.getExecutionMode())
+                    .setCampusGraphStats(workflow.getGraphStats())
+                    .setCampusReasoningTrace(workflow.getTrace())
+                    .setCampusClarificationRequired(workflow.isClarificationRequired())
+                    .setCampusClarificationQuestion(workflow.getClarificationQuestion());
+        }
         if (!Boolean.FALSE.equals(request.getIncludeWeb())) {
             response.setWebDiscovery(webDiscoveryService.discover(campusName, request.getCity(), request.getQuery(), preference));
         }

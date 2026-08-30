@@ -23,20 +23,27 @@ public class HybridPreferenceInterpreter implements PreferenceInterpreter {
     @Override
     public PreferenceInterpretation interpret(String query) {
         if (StrUtil.isBlank(query)) return ruleInterpreter.interpret(query);
+        PreferenceInterpretation ruleResult = ruleInterpreter.interpret(query);
         if (deepSeekInterpreter.isAvailable()) {
             try {
-                return deepSeekInterpreter.interpret(query);
+                PreferenceInterpretation aiResult = deepSeekInterpreter.interpret(query);
+                return new PreferenceInterpretation(
+                        FoodPreferenceMerger.merge(ruleResult.getPreference(), aiResult.getPreference()),
+                        aiResult.getSource() + "+RULE_GUARDRAIL");
             } catch (Exception e) {
                 log.warn("DeepSeek preference parsing failed, trying the next interpreter: {}", e.getMessage());
             }
         }
         if (openAiInterpreter.isAvailable()) {
             try {
-                return openAiInterpreter.interpret(query);
+                PreferenceInterpretation aiResult = openAiInterpreter.interpret(query);
+                return new PreferenceInterpretation(
+                        FoodPreferenceMerger.merge(ruleResult.getPreference(), aiResult.getPreference()),
+                        aiResult.getSource() + "+RULE_GUARDRAIL");
             } catch (Exception e) {
                 log.warn("OpenAI preference parsing failed, falling back to rules: {}", e.getMessage());
             }
         }
-        return ruleInterpreter.interpret(query);
+        return ruleResult;
     }
 }

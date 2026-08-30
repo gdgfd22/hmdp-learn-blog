@@ -60,6 +60,12 @@ public class RuleBasedPreferenceInterpreter implements PreferenceInterpreter {
         addAvoidIngredient(query, preference, "香菜");
         addAvoidIngredient(query, preference, "花生");
         addAvoidIngredient(query, preference, "海鲜");
+        addAvoidIngredient(query, preference, "鸡蛋");
+        addAvoidIngredient(query, preference, "大豆");
+        addAvoidIngredient(query, preference, "麸质");
+        if (containsAny(query, "乳糖不耐受", "牛奶过敏", "乳制品过敏", "不吃奶制品", "不要牛奶")) {
+            addUnique(preference.getAvoidIngredients(), "乳制品");
+        }
 
         Matcher priceMatcher = PRICE_PATTERN.matcher(query);
         if (priceMatcher.find()) {

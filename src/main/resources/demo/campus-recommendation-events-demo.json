@@ -1,0 +1,25 @@
+{
+  "description": "匿名行为事件模拟样本，用于计算 CTR、收藏率、负反馈率和 Recall@K。",
+  "events": [
+    {"eventId": "evt-001", "anonymousUser": "u-a", "dishId": 1009, "type": "EXPOSURE", "occurredAt": "2026-08-29T11:20:01"},
+    {"eventId": "evt-002", "anonymousUser": "u-a", "dishId": 1009, "type": "CLICK", "occurredAt": "2026-08-29T11:20:08"},
+    {"eventId": "evt-003", "anonymousUser": "u-a", "dishId": 1009, "type": "CHOOSE", "occurredAt": "2026-08-29T11:24:30"},
+    {"eventId": "evt-004", "anonymousUser": "u-a", "dishId": 1012, "type": "EXPOSURE", "occurredAt": "2026-08-29T11:20:01"},
+    {"eventId": "evt-005", "anonymousUser": "u-a", "dishId": 1012, "type": "DISLIKE", "reason": "包含花生", "occurredAt": "2026-08-29T11:20:15"},
+    {"eventId": "evt-006", "anonymousUser": "u-b", "dishId": 1006, "type": "EXPOSURE", "occurredAt": "2026-08-29T17:42:00"},
+    {"eventId": "evt-007", "anonymousUser": "u-b", "dishId": 1006, "type": "CLICK", "occurredAt": "2026-08-29T17:42:06"},
+    {"eventId": "evt-008", "anonymousUser": "u-b", "dishId": 1006, "type": "FAVORITE", "occurredAt": "2026-08-29T17:43:10"},
+    {"eventId": "evt-009", "anonymousUser": "u-c", "dishId": 1013, "type": "EXPOSURE", "occurredAt": "2026-08-29T19:05:00"},
+    {"eventId": "evt-010", "anonymousUser": "u-c", "dishId": 1013, "type": "CLICK", "occurredAt": "2026-08-29T19:05:03"},
+    {"eventId": "evt-011", "anonymousUser": "u-c", "dishId": 1013, "type": "CHOOSE", "occurredAt": "2026-08-29T19:09:12"},
+    {"eventId": "evt-012", "anonymousUser": "u-c", "dishId": 1014, "type": "EXPOSURE", "occurredAt": "2026-08-29T19:05:00"},
+    {"eventId": "evt-013", "anonymousUser": "u-d", "dishId": 1023, "type": "EXPOSURE", "occurredAt": "2026-08-30T07:14:00"},
+    {"eventId": "evt-014", "anonymousUser": "u-d", "dishId": 1023, "type": "CLICK", "occurredAt": "2026-08-30T07:14:04"},
+    {"eventId": "evt-015", "anonymousUser": "u-d", "dishId": 1023, "type": "CHOOSE", "occurredAt": "2026-08-30T07:18:20"},
+    {"eventId": "evt-016", "anonymousUser": "u-e", "dishId": 1018, "type": "EXPOSURE", "occurredAt": "2026-08-30T12:02:00"},
+    {"eventId": "evt-017", "anonymousUser": "u-e", "dishId": 1018, "type": "CLICK", "occurredAt": "2026-08-30T12:02:11"},
+    {"eventId": "evt-018", "anonymousUser": "u-e", "dishId": 1018, "type": "REPORT", "reason": "价格已涨到17元", "occurredAt": "2026-08-30T12:08:40"},
+    {"eventId": "evt-019", "anonymousUser": "u-f", "dishId": 1004, "type": "EXPOSURE", "occurredAt": "2026-08-30T12:20:00"},
+    {"eventId": "evt-020", "anonymousUser": "u-f", "dishId": 1004, "type": "REPORT", "reason": "今日售罄", "occurredAt": "2026-08-30T12:20:18"}
+  ]
+}
