@@ -1,6 +1,54 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
+const authKeys = ['accessToken', 'refreshToken', 'token', 'tokenType', 'accessTokenExpiresIn'];
+
+const getAccessToken = () => sessionStorage.getItem('accessToken') || sessionStorage.getItem('token');
+const getRefreshToken = () => sessionStorage.getItem('refreshToken');
+const clearAuth = () => authKeys.forEach(key => sessionStorage.removeItem(key));
+
+function saveAuthResponse(payload, headers) {
+  if (payload) {
+    sessionStorage.setItem('accessToken', payload);
+    sessionStorage.setItem('token', payload);
+  }
+  const refreshToken = headers?.get('refresh-token');
+  const tokenType = headers?.get('token-type');
+  const expiresIn = headers?.get('access-token-expires-in');
+  if (refreshToken) sessionStorage.setItem('refreshToken', refreshToken);
+  if (tokenType) sessionStorage.setItem('tokenType', tokenType);
+  if (expiresIn) sessionStorage.setItem('accessTokenExpiresIn', expiresIn);
+}
+
+function withAuthHeaders(headers = {}) {
+  const result = new Headers(headers);
+  const accessToken = getAccessToken();
+  const refreshToken = getRefreshToken();
+  if (accessToken) result.set('authorization', accessToken);
+  if (refreshToken) result.set('refresh-token', refreshToken);
+  return result;
+}
+
+async function authenticatedFetch(url, options = {}, allowRefresh = true) {
+  let response = await fetch(url, { ...options, headers: withAuthHeaders(options.headers) });
+  if (response.status !== 401 || !allowRefresh || !getRefreshToken()) return response;
+  const refreshResponse = await fetch('/api/user/refresh', {
+    method: 'POST', headers: { 'refresh-token': getRefreshToken() }
+  });
+  if (!refreshResponse.ok) {
+    clearAuth();
+    return response;
+  }
+  const refreshResult = await refreshResponse.json();
+  if (refreshResult.success === false || !refreshResult.data) {
+    clearAuth();
+    return response;
+  }
+  saveAuthResponse(refreshResult.data, refreshResponse.headers);
+  response = await fetch(url, { ...options, headers: withAuthHeaders(options.headers) });
+  return response;
+}
+
 const demoTypes = [
   { id: 1, name: '食堂平替', icon: './imgs/types/ms.png' },
   { id: 2, name: '自习咖啡', icon: './imgs/types/qzyl.png' },
@@ -72,6 +120,9 @@ function HomeApp() {
   const [loading, setLoading] = useState(false);
   const [demoMode, setDemoMode] = useState(true);
   const [showContribution, setShowContribution] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [showAccountMenu, setShowAccountMenu] = useState(false);
   const [contribution, setContribution] = useState({ canteenName: '', floor: '', stallName: '', businessHours: '', dishesText: '' });
   const hotTags = ['省钱情报', '校园散步', '同学聚餐'];
 
@@ -84,6 +135,16 @@ function HomeApp() {
       const list = data.data || data;
       if (Array.isArray(list) && list.length) setBlogs(list.slice(0, 4).map(item => ({ ...item, img: item.images?.split(',')[0], tag: item.tag || '校园发现' })));
     }).catch(() => {});
+    if (!getAccessToken() && !getRefreshToken()) {
+      setAuthChecked(true);
+    } else {
+      authenticatedFetch('/api/user/me').then(async response => {
+        if (!response.ok) throw new Error('认证已失效');
+        const result = await response.json();
+        if (result.success === false || !result.data) throw new Error(result.errorMsg || '认证已失效');
+        setCurrentUser(result.data);
+      }).catch(() => clearAuth()).finally(() => setAuthChecked(true));
+    }
   }, []);
 
   const filteredBlogs = useMemo(() => blogs.filter(blog =>
@@ -92,10 +153,33 @@ function HomeApp() {
 
   const notify = message => { setToast(message); window.setTimeout(() => setToast(''), 2200); };
   const search = value => { if (value !== undefined) setKeyword(value); notify((value || keyword) ? `正在校园内容里搜索“${value || keyword}”` : '输入一个想去的地方吧'); };
-  const toggleLike = (event, blog) => {
+  const requireLogin = destination => {
+    if (currentUser) {
+      location.href = destination;
+      return;
+    }
+    notify('登录后即可使用该功能');
+    window.setTimeout(() => { location.href = './login.html'; }, 500);
+  };
+  const toggleLike = async (event, blog) => {
     event.stopPropagation();
+    if (!currentUser) return requireLogin('./login.html');
     setBlogs(items => items.map(item => item.id === blog.id ? { ...item, isLike: !item.isLike, liked: Number(item.liked || 0) + (item.isLike ? -1 : 1) } : item));
-    if (blog.id < 100) fetch(`/api/blog/like/${blog.id}`, { method: 'PUT' }).catch(() => {});
+    if (blog.id < 100) {
+      try {
+        const response = await authenticatedFetch(`/api/blog/like/${blog.id}`, { method: 'PUT' });
+        if (!response.ok) throw new Error();
+      } catch {
+        notify('点赞失败，请重新登录后再试');
+      }
+    }
+  };
+  const logout = async () => {
+    try { await authenticatedFetch('/api/user/logout', { method: 'POST' }, false); } catch {}
+    clearAuth();
+    setCurrentUser(null);
+    setShowAccountMenu(false);
+    notify('已退出登录');
   };
   const recommend = async () => {
     if (!aiQuery.trim()) return notify('先告诉 AI 你现在想吃什么、预算多少');
@@ -143,7 +227,7 @@ function HomeApp() {
   };
 
   return <>
-    <header className="site-header"><Brand /><nav className="main-nav"><a className="active" href="#discover">校园发现</a><a href="#ai-guide">AI 找店</a><a href="#inspiration">探店情报</a><a href="./analytics.html">运营看板</a></nav><div className="header-actions"><button className="location-button"><span className="pin">●</span> {city} · {campusName} <span>⌄</span></button><button className="avatar-button" onClick={() => location.href='./info.html'}>同</button></div></header>
+    <header className="site-header"><Brand /><nav className="main-nav"><a className="active" href="#discover">校园发现</a><a href="#ai-guide">AI 找店</a><a href="./shop-list.html?type=1&name=美食">商户优惠</a><a href="#inspiration">探店情报</a><a href="./analytics.html">运营看板</a></nav><div className="header-actions"><button className="location-button"><span className="pin">●</span> {city} · {campusName} <span>⌄</span></button>{authChecked && (currentUser ? <div className="account-shell"><button className="user-button" onClick={() => setShowAccountMenu(value => !value)}>{currentUser.icon ? <img src={currentUser.icon} alt=""/> : <span>{(currentUser.nickName || '同').slice(0, 1)}</span>}<b>{currentUser.nickName || '我的账号'}</b><i>⌄</i></button>{showAccountMenu && <div className="account-popover"><div className="account-summary"><strong>{currentUser.nickName || '校园同学'}</strong><small>已登录 · 原有账号体系</small></div><a href="./account.html">新版个人中心 <span>→</span></a><button onClick={() => requireLogin('./blog-edit.html')}>发布探店笔记 <span>→</span></button><button onClick={() => requireLogin('./notification.html')}>消息通知 <span>→</span></button><a href="./shop-list.html?type=1&name=美食">商户与优惠 <span>→</span></a><button className="logout-action" onClick={logout}>退出登录</button></div>}</div> : <a className="login-button" href="./login.html">登录 / 注册</a>)}</div></header>
     <main>
       <section className="hero" id="discover"><div className="hero-copy"><p className="eyebrow">YOUR CAMPUS · YOUR DAILY LIFE</p><h1>把校园附近，<br/><em>过成自己的主场。</em></h1><p className="hero-intro">从食堂平替、社团聚餐到周末探店，用真实行为数据理解学生需求，让 AI 帮你从校内商户和公开攻略里找到更合适的选择。</p><div className="search-shell"><span className="search-icon">⌕</span><input value={keyword} onChange={e => setKeyword(e.target.value)} onKeyDown={e => e.key === 'Enter' && search()} placeholder="搜店铺、校园攻略、活动或生活服务"/><button onClick={() => search()}>搜校园</button></div><div className="quick-links"><span>同学们在搜</span>{hotTags.map(tag => <button key={tag} onClick={() => search(tag)}># {tag}</button>)}</div></div><div className="hero-visual"><figure className="hero-photo"><img src="./imgs/blogs/2/1/7b31a5da-4ee3-4c9e-a38a-2dbc8de0345a.jpg" alt="校园周边生活"/><figcaption><span>本周校园编辑选择</span><b>下课以后，和搭子去吃一顿热乎的</b></figcaption></figure><div className="floating-note"><span>今日发现</span><strong>26</strong><small>条同学情报</small></div><div className="sun-shape"/></div></section>
 

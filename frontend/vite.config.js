@@ -12,8 +12,15 @@ const contentTypes = {
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.js': 'text/javascript; charset=utf-8',
+  '.html': 'text/html; charset=utf-8'
 };
+
+const legacyPages = new Set([
+  '/login2.html', '/info.html', '/info-edit.html', '/other-info.html',
+  '/notification.html', '/shop-list.html', '/shop-detail.html', '/blog-detail.html', '/blog-edit.html'
+]);
 
 function serveLegacyStaticAssets() {
   return {
@@ -21,7 +28,9 @@ function serveLegacyStaticAssets() {
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         const pathname = decodeURIComponent((request.url || '').split('?')[0]);
-        if (!pathname.startsWith('/css/') && !pathname.startsWith('/imgs/')) return next();
+        const isLegacyAsset = pathname.startsWith('/css/') || pathname.startsWith('/imgs/')
+          || pathname.startsWith('/js/') || pathname === '/favicon.ico' || legacyPages.has(pathname);
+        if (!isLegacyAsset) return next();
         const absolutePath = resolve(legacyWebRoot, pathname.replace(/^\/+/, ''));
         if (!absolutePath.startsWith(legacyWebRoot) || !existsSync(absolutePath) || !statSync(absolutePath).isFile()) return next();
         const extension = absolutePath.slice(absolutePath.lastIndexOf('.')).toLowerCase();
@@ -51,7 +60,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(import.meta.dirname, 'index.html'),
-        analytics: resolve(import.meta.dirname, 'analytics.html')
+        analytics: resolve(import.meta.dirname, 'analytics.html'),
+        login: resolve(import.meta.dirname, 'login.html'),
+        account: resolve(import.meta.dirname, 'account.html')
       }
     }
   }
