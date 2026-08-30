@@ -11,8 +11,8 @@
 
 项目已从通用点评学习案例继续演进为“校园搭子”生活服务平台，围绕食堂平替、宿舍夜宵、社团聚餐、自习咖啡和校园周边探店等学生场景组织业务。React + Vite 前端保留 Spring Boot 业务接口，并为数据服务不可用的场景提供演示数据回退。
 
-- **代码分支**：[codex/frontend-analytics-redesign](https://github.com/gdgfd22/hmdp-learn-blog/tree/codex/frontend-analytics-redesign)
-- **查看改动 / 合并代码**：[创建 Pull Request](https://github.com/gdgfd22/hmdp-learn-blog/compare/main...codex/frontend-analytics-redesign)
+- **最新 AI 推荐分支**：[codex/java17-langgraph-upgrade](https://github.com/gdgfd22/hmdp-learn-blog/tree/codex/java17-langgraph-upgrade)
+- **查看改动 / 合并代码**：[创建 Pull Request](https://github.com/gdgfd22/hmdp-learn-blog/compare/main...codex/java17-langgraph-upgrade)
 - **业务范围**：校园生活发现、自然语言找店、匿名偏好画像、可解释商户排序、公开网页探店补充与推荐行为埋点
 - **页面范围**：校园生活首页、AI 推荐工作台、小时级活跃趋势、商户热度排行、优惠券转化漏斗与数据质量监控
 - **学习代码来源**：[guojianwang/redis](https://gitee.com/guojianwang/redis)，本仓库在其基础上进行了学习实践；后续主要扩展与重构代码由 OpenAI Codex 协作编写
@@ -31,7 +31,7 @@
 
 ### 推荐链路
 
-学生输入“社团聚餐、不吃辣、人均 60、学校 2 公里内”后，系统优先使用 `deepseek-v4-flash` 将自然语言解析成预算、距离、菜系、忌口和场景，合并 Redis 中的匿名偏好，再从 MySQL 商户库执行硬条件过滤与可解释排序。配置独立搜索通道后，还可以搜索公开可访问的探店网页并返回可点击来源；未配置或接口失败时自动降级为规则解析，不影响本地推荐主链路。
+学生输入“社团聚餐、不吃辣、人均 60、学校 2 公里内”后，系统优先使用 DeepSeek 将自然语言解析成预算、距离、菜系、忌口和场景，再用规则护栏补齐明确条件。校内支路通过 Neo4j 处理窗口、菜品、食材和过敏原关系，并由 LangGraph4j 编排目录加载、图谱过滤、候选排序和解释；校外支路从 MySQL 商户库执行硬条件过滤与可解释排序。配置独立搜索通道后，还可补充公开探店网页来源；外部能力失败时自动降级，不影响本地推荐主链路。详细设计见[第 24 篇：校园 AI 推荐链路](articles/24-campus-ai-recommendation-chain.md)。
 
 ## 📚 文章目录
 
@@ -60,6 +60,7 @@
 | 21 | [RabbitMQ 原理：交换机模型、可靠性三段式、死信与延迟](articles/21-rabbitmq-internals.md) | 四种交换机、confirm/ACK、DLX/TTL、Outbox、项目社交通知 |
 | 22 | [Kafka 原理：Topic/Partition/ISR/消费组、高吞吐与有序性](articles/22-kafka-internals.md) | 顺序写/零拷贝/批量、分区有序、acks/ISR、Lag 排查、项目埋点 |
 | 23 | [如何设计一个消息队列：模型、存储、可靠性、顺序、高可用与幂等](articles/23-mq-system-design.md) | 七层设计框架、日志存储、exactly-once 分层实现 |
+| 24 | [校园 AI 推荐链路：为什么不能让大模型直接推荐一家店](articles/24-campus-ai-recommendation-chain.md) | 混合解析、硬过滤、知识图谱、LangGraph4j、可解释排序与反馈闭环 |
 
 ## 🗺️ 推荐阅读顺序
 
@@ -67,10 +68,12 @@
 - **备战面试**：10 为主，配合 02/04/06/08 的追问细节
 - **关注高并发**：04 → 06 → 07
 - **关注实时数仓**：08 → 09
+- **关注 AI 推荐与知识图谱**：24 → 01 → 08
 
 ## 🛠️ 项目技术栈
 
-- **业务侧**：Spring Boot 2.3、MySQL、Redis、Caffeine、Redisson、RabbitMQ、Spring Kafka、MyBatis-Plus、Hutool
+- **业务侧**：Java 17、Spring Boot 2.7.18、MySQL、Redis、Caffeine、Redisson、RabbitMQ、Spring Kafka、MyBatis-Plus、Hutool
+- **AI 推荐侧**：DeepSeek、OpenAI（可选公开网页搜索）、Neo4j 5.26、LangGraph4j 1.8.20、确定性规则排序
 - **分析侧**：Kafka 3.8.1、Flink 1.20.1、Flink CDC 3.4.0、Flink Doris Connector 25.1.0、Doris 2.1.9
 - **部署环境**：Docker Compose（本地学习环境）
 
