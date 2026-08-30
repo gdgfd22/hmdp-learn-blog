@@ -56,6 +56,10 @@
 | 17 | [Redis 底层数据结构：SDS、跳表、渐进式 rehash 与紧凑编码](articles/17-redis-data-structures.md) | 类型与编码分离、ZSet 跳表、大 Key 风险 |
 | 18 | [Redis 持久化与高可用：RDB/AOF/混合、主从/Sentinel/Cluster](articles/18-redis-persistence-ha.md) | WAL、fork+COW、异步复制丢尾、哨兵投票 |
 | 19 | [缓存一致性：Cache Aside、先更新再删、延迟双删与多级缓存失效](articles/19-redis-cache-consistency.md) | 缓存更新策略、二级缓存失效链路 |
+| 20 | [消息队列总览：为什么需要 MQ、三大 MQ 选型与吞吐量级认知](articles/20-mq-overview.md) | 异步解耦/削峰/分发、RabbitMQ vs Kafka vs RocketMQ |
+| 21 | [RabbitMQ 原理：交换机模型、可靠性三段式、死信与延迟](articles/21-rabbitmq-internals.md) | 四种交换机、confirm/ACK、DLX/TTL、Outbox、项目社交通知 |
+| 22 | [Kafka 原理：Topic/Partition/ISR/消费组、高吞吐与有序性](articles/22-kafka-internals.md) | 顺序写/零拷贝/批量、分区有序、acks/ISR、Lag 排查、项目埋点 |
+| 23 | [如何设计一个消息队列：模型、存储、可靠性、顺序、高可用与幂等](articles/23-mq-system-design.md) | 七层设计框架、日志存储、exactly-once 分层实现 |
 
 ## 🗺️ 推荐阅读顺序
 
