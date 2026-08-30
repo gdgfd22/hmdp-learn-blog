@@ -51,6 +51,11 @@
 | 12 | [MySQL 索引原理：B+树、聚簇与二级、回表与覆盖、最左前缀与失效](articles/12-mysql-index.md) | 索引树结构、覆盖索引、8 种失效场景 |
 | 13 | [MySQL 三大日志：redo/undo/binlog 与两阶段提交](articles/13-mysql-log.md) | WAL、崩溃恢复、主从复制 |
 | 14 | [MySQL MVCC：版本链、ReadView 与隔离级别](articles/14-mysql-mvcc.md) | 快照读/当前读、读已提交 vs 可重复读 |
+| 15 | [Redis 为什么快：内存、单线程、I/O 多路复用与高效数据结构](articles/15-redis-why-fast.md) | 四层快的原因、单线程代价 |
+| 16 | [Redis Lua 脚本底层原理](articles/16-redis-lua-internals.md) | 内嵌解释器、原子性来源、无回滚、EVALSHA、效果复制 |
+| 17 | [Redis 底层数据结构：SDS、跳表、渐进式 rehash 与紧凑编码](articles/17-redis-data-structures.md) | 类型与编码分离、ZSet 跳表、大 Key 风险 |
+| 18 | [Redis 持久化与高可用：RDB/AOF/混合、主从/Sentinel/Cluster](articles/18-redis-persistence-ha.md) | WAL、fork+COW、异步复制丢尾、哨兵投票 |
+| 19 | [缓存一致性：Cache Aside、先更新再删、延迟双删与多级缓存失效](articles/19-redis-cache-consistency.md) | 缓存更新策略、二级缓存失效链路 |
 
 ## 🗺️ 推荐阅读顺序
 
