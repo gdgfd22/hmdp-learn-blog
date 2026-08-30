@@ -14,7 +14,8 @@
 - **最新 AI 推荐分支**：[codex/java17-langgraph-upgrade](https://github.com/gdgfd22/hmdp-learn-blog/tree/codex/java17-langgraph-upgrade)
 - **查看改动 / 合并代码**：[创建 Pull Request](https://github.com/gdgfd22/hmdp-learn-blog/compare/main...codex/java17-langgraph-upgrade)
 - **业务范围**：校园生活发现、自然语言找店、匿名偏好画像、可解释商户排序、公开网页探店补充与推荐行为埋点
-- **页面范围**：校园生活首页、AI 推荐工作台、小时级活跃趋势、商户热度排行、优惠券转化漏斗与数据质量监控
+- **页面范围**：校园生活首页、手机号验证码登录、个人中心、AI 推荐工作台、小时级活跃趋势、商户热度排行、优惠券转化漏斗与数据质量监控
+- **视觉体验**：统一校园杂志风设计语言，补充渐变层次、卡片深度、悬停反馈与轻量入场动效，并对 Edge/Chromium 与移动端响应式布局做了实际渲染检查
 - **学习代码来源**：[guojianwang/redis](https://gitee.com/guojianwang/redis)，本仓库在其基础上进行了学习实践；后续主要扩展与重构代码由 OpenAI Codex 协作编写
 
 ### 校园生活发现首页
@@ -24,6 +25,12 @@
 ### AI 校园推荐工作台
 
 ![AI 校园推荐工作台](assets/previews/ai-campus-recommendation.png)
+
+### 登录与个人中心
+
+登录页接回原有手机号验证码认证，个人中心继续提供发布笔记、关注动态、消息通知、商户优惠和 AI 找店等入口。页面与首页使用同一套颜色、卡片、动效和响应式规则。
+
+![校园搭子个人中心](assets/previews/account-center.png)
 
 ### 校园实时运营分析看板
 
